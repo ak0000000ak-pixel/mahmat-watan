@@ -205,7 +205,7 @@ header #navadm{width:auto;min-height:44px;margin:6px auto 0;background:transpare
 .flagchip,.scene .chip,.spot .tag{font-size:13px}
 .head::after,.lead::after{display:none}
 .hero h1{margin-top:0}
-}</style>
+}@media screen{.amb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin:0 0 12px;border-radius:18px;background:#f2cc63;color:#0f3a44;border:2px solid #fff6;font-size:19px;font-weight:900;box-shadow:0 10px 26px #0005}.amb svg{width:28px;height:28px}#ambox{margin-bottom:14px}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -311,6 +311,8 @@ function quiet(){$('#intro').pause()}
 function home(){leave();header();document.body.classList.add('start');
  app.innerHTML=`<div class="hero"><h1>مهمة <span>وطن</span></h1><h2>مواطنة واعية.. وطن آمن</h2><p class="d">رحلة تفاعلية تكتشفين فيها كيف تكونين مواطنة مسؤولة، وتساهمين في أمن وطنك من خلال سلوكياتك اليومية.</p><div class="chips"><span>${ic('map')}٧ أماكن تفاعلية</span><span>${ic('award')}أوسمة وشهادة</span><span>${ic('shield')}برنامج الوعي الفكري</span></div><div class="photo" style='background-image:${photo('city')}'></div><div class="flagchip">${ic('flag')}المملكة العربية السعودية</div></div>
  <form id="f" class="glass"><div class="hello"><span class="box">${ic('spark')}</span><div><h2>أهلًا بكِ</h2><small>سجّلي اسمكِ لتبدئي الرحلة</small></div></div><input id="n" placeholder="اسمكِ الثلاثي" required minlength="2" maxlength="60"><select id="g" required><option value="">اختاري صفكِ</option>${['الأول','الثاني','الثالث','الرابع','الخامس','السادس'].map(x=>`<option>${x} الابتدائي</option>`).join('')}</select><button style="width:100%;margin-top:8px">ابدئي المهمة</button></form>`;
+ app.insertAdjacentHTML('afterbegin','<button type="button" class="amb" id="amb">'+ic('award')+'<span>سفيرات الأمن الوطني</span></button><div class="glass center" id="ambox" hidden><h2>سفيرات الأمن الوطني</h2><div class="wall" id="amw"></div></div>');
+ $('#amb').onclick=()=>{const b=$('#ambox'),w=$('#amw');b.hidden=!b.hidden;if(b.hidden)return;w.innerHTML='<small>…</small>';rpc('mw_wall').then(L=>{w.innerHTML=L.length?L.map(x=>`<div>${ic('award')}<b>${esc(x.name)}</b><small>${esc(x.grade)}</small></div>`).join(''):'<p>كوني أول سفيرة يظهر اسمها ✦</p>'}).catch(()=>{w.innerHTML='<small>تعذّر تحميل الأسماء</small>'})};
  $('#f').onsubmit=async e=>{e.preventDefault();audio();intro();const b=e.target.querySelector('button');b.disabled=true;
   try{token=await rpc('mw_register',{p_name:$('#n').value,p_grade:$('#g').value});store.set('mw_t',token);S=await rpc('mw_state',{p_token:token});test('pre')}catch(x){b.disabled=false;fail(x)}};
 }
