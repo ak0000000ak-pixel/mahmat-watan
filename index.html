@@ -335,8 +335,8 @@ async function city(cine){leave();header();scrollTo(0,0);
  <div class="glass cta"><span class="box">${ic('award')}</span><h2>${all&&art?'أحسنتِ يا سفيرة الأمن الوطني!':'شهادتكِ بانتظاركِ'}</h2><p>${all&&art?(S.post===null?'بقي القياس البعدي لتحصلي على شهادتكِ.':'شهادتكِ جاهزة للطباعة.'):'أكملي المواقع السبعة ثم القياس البعدي.'}</p>${all&&art?(S.post===null?'<button id="post">القياس البعدي</button>':'<button id="cert">'+ic('award')+'عرض شهادتي</button>'):''}</div>`;
  
  
-app.insertAdjacentHTML('beforeend','<div class="glass center"><h2>حائط المنجزات</h2><div class="wall" id="wall"><small>…</small></div></div>');
- rpc('mw_wall').then(L=>{const w=$('#wall');if(w)w.innerHTML=L.length?L.map(x=>`<div>${ic('award')}<b>${esc(x.name)}</b><small>${esc(x.grade)}</small></div>`).join(''):'<p>كوني أول من يضيء الحائط باسمها ✦</p>'}).catch(()=>{const w=$('#wall');if(w)w.innerHTML='<small>تعذّر تحميل الحائط</small>'});
+app.insertAdjacentHTML('beforeend','<div class="glass center"><h2>سفيرات الأمن الوطني</h2><div class="wall" id="wall"><small>…</small></div></div>');
+ rpc('mw_wall').then(L=>{const w=$('#wall');if(w)w.innerHTML=L.length?L.map(x=>`<div>${ic('award')}<b>${esc(x.name)}</b><small>${esc(x.grade)}</small></div>`).join(''):'<p>كوني أول من يضيء الحائط باسمها ✦</p>'}).catch(()=>{const w=$('#wall');if(w)w.innerHTML='<small>تعذّر تحميل الأسماء</small>'});
  if($('#post'))$('#post').onclick=()=>test('post');
  if($('#cert'))$('#cert').onclick=certificate;
  app.querySelectorAll('.lm').forEach(b=>{const n=+b.dataset.n,p=app.querySelector(`[data-to="${n}"]`);
