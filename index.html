@@ -205,7 +205,7 @@ header #navadm{width:auto;min-height:44px;margin:6px auto 0;background:transpare
 .flagchip,.scene .chip,.spot .tag{font-size:13px}
 .head::after,.lead::after{display:none}
 .hero h1{margin-top:0}
-}@media screen{.amb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin:0 0 12px;border-radius:18px;background:#f2cc63;color:#0f3a44;border:2px solid #fff6;font-size:19px;font-weight:900;box-shadow:0 10px 26px #0005}.amb svg{width:28px;height:28px}#ambox{margin-bottom:14px}}</style>
+}@media screen{.amb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin:0 0 12px;border-radius:18px;background:#f2cc63;color:#0f3a44;border:2px solid #fff6;font-size:19px;font-weight:900;box-shadow:0 10px 26px #0005}.amb svg{width:28px;height:28px}#ambox{margin-bottom:14px}}@media screen{#ambpage{position:fixed;inset:0;z-index:60;overflow:auto;background:linear-gradient(160deg,#1f5a63,#0c2b36);color:#fff;padding:18px 16px 40px;text-align:center}#ambpage>div{max-width:560px;margin:auto}#ambx{display:block;min-height:44px;padding:8px 18px;border-radius:30px;background:transparent;color:#fff;border:1.5px solid #fff6;box-shadow:none;width:auto}.ambi{color:#f2cc63}.ambi svg{width:72px;height:72px;margin-top:14px}#ambpage h1{color:#f2cc63;font-size:clamp(28px,8vw,40px);margin:6px 0 20px}#ambpage .wall p,#ambpage .wall small{color:#d9efec}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -311,8 +311,7 @@ function quiet(){$('#intro').pause()}
 function home(){leave();header();document.body.classList.add('start');
  app.innerHTML=`<div class="hero"><h1>مهمة <span>وطن</span></h1><h2>مواطنة واعية.. وطن آمن</h2><p class="d">رحلة تفاعلية تكتشفين فيها كيف تكونين مواطنة مسؤولة، وتساهمين في أمن وطنك من خلال سلوكياتك اليومية.</p><div class="chips"><span>${ic('map')}٧ أماكن تفاعلية</span><span>${ic('award')}أوسمة وشهادة</span><span>${ic('shield')}برنامج الوعي الفكري</span></div><div class="photo" style='background-image:${photo('city')}'></div><div class="flagchip">${ic('flag')}المملكة العربية السعودية</div></div>
  <form id="f" class="glass"><div class="hello"><span class="box">${ic('spark')}</span><div><h2>أهلًا بكِ</h2><small>سجّلي اسمكِ لتبدئي الرحلة</small></div></div><input id="n" placeholder="اسمكِ الثلاثي" required minlength="2" maxlength="60"><select id="g" required><option value="">اختاري صفكِ</option>${['الأول','الثاني','الثالث','الرابع','الخامس','السادس'].map(x=>`<option>${x} الابتدائي</option>`).join('')}</select><button style="width:100%;margin-top:8px">ابدئي المهمة</button></form>`;
- app.insertAdjacentHTML('afterbegin','<button type="button" class="amb" id="amb">'+ic('award')+'<span>سفيرات الأمن الوطني</span></button><div class="glass center" id="ambox" hidden><h2>سفيرات الأمن الوطني</h2><div class="wall" id="amw"></div></div>');
- $('#amb').onclick=()=>{const b=$('#ambox'),w=$('#amw');b.hidden=!b.hidden;if(b.hidden)return;w.innerHTML='<small>…</small>';rpc('mw_wall').then(L=>{w.innerHTML=L.length?L.map(x=>`<div>${ic('award')}<b>${esc(x.name)}</b><small>${esc(x.grade)}</small></div>`).join(''):'<p>كوني أول سفيرة يظهر اسمها ✦</p>'}).catch(()=>{w.innerHTML='<small>تعذّر تحميل الأسماء</small>'})};
+ app.insertAdjacentHTML('afterbegin','<button type="button" class="amb">'+ic('award')+'<span>سفيرات الأمن الوطني</span></button>');
  $('#f').onsubmit=async e=>{e.preventDefault();audio();intro();const b=e.target.querySelector('button');b.disabled=true;
   try{token=await rpc('mw_register',{p_name:$('#n').value,p_grade:$('#g').value});store.set('mw_t',token);S=await rpc('mw_state',{p_token:token});test('pre')}catch(x){b.disabled=false;fail(x)}};
 }
@@ -337,8 +336,7 @@ async function city(cine){leave();header();scrollTo(0,0);
  <div class="glass cta"><span class="box">${ic('award')}</span><h2>${all&&art?'أحسنتِ يا سفيرة الأمن الوطني!':'شهادتكِ بانتظاركِ'}</h2><p>${all&&art?(S.post===null?'بقي القياس البعدي لتحصلي على شهادتكِ.':'شهادتكِ جاهزة للطباعة.'):'أكملي المواقع السبعة ثم القياس البعدي.'}</p>${all&&art?(S.post===null?'<button id="post">القياس البعدي</button>':'<button id="cert">'+ic('award')+'عرض شهادتي</button>'):''}</div>`;
  
  
-app.insertAdjacentHTML('beforeend','<div class="glass center"><h2>سفيرات الأمن الوطني</h2><div class="wall" id="wall"><small>…</small></div></div>');
- rpc('mw_wall').then(L=>{const w=$('#wall');if(w)w.innerHTML=L.length?L.map(x=>`<div>${ic('award')}<b>${esc(x.name)}</b><small>${esc(x.grade)}</small></div>`).join(''):'<p>كوني أول من يضيء الحائط باسمها ✦</p>'}).catch(()=>{const w=$('#wall');if(w)w.innerHTML='<small>تعذّر تحميل الأسماء</small>'});
+app.insertAdjacentHTML('afterbegin','<button type="button" class="amb">'+ic('award')+'<span>سفيرات الأمن الوطني</span></button>');
  if($('#post'))$('#post').onclick=()=>test('post');
  if($('#cert'))$('#cert').onclick=certificate;
  app.querySelectorAll('.lm').forEach(b=>{const n=+b.dataset.n,p=app.querySelector(`[data-to="${n}"]`);
@@ -535,6 +533,11 @@ async function boot(){
 }
 addEventListener('hashchange',boot);
 boot();
+document.addEventListener('click',e=>{if(!e.target.closest('.amb'))return;
+ document.body.insertAdjacentHTML('beforeend','<div id="ambpage" role="dialog" aria-label="سفيرات الأمن الوطني"><div><button type="button" id="ambx">→ رجوع</button><div class="ambi">'+ic('award')+'</div><h1>سفيرات الأمن الوطني</h1><div class="wall" id="amw"><small>…</small></div></div></div>');
+ document.body.style.overflow='hidden';
+ $('#ambx').onclick=()=>{$('#ambpage').remove();document.body.style.overflow=''};
+ rpc('mw_wall').then(L=>{const w=$('#amw');if(w)w.innerHTML=L.length?L.map(x=>`<div>${ic('award')}<b>${esc(x.name)}</b><small>${esc(x.grade)}</small></div>`).join(''):'<p>كوني أول سفيرة يظهر اسمها ✦</p>'}).catch(()=>{const w=$('#amw');if(w)w.innerHTML='<small>تعذّر تحميل الأسماء</small>'})});
 </script>
 </body>
 </html>
