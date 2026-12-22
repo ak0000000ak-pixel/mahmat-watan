@@ -316,12 +316,12 @@ function home(){leave();header();document.body.classList.add('start');
   try{token=await rpc('mw_register',{p_name:$('#n').value,p_grade:$('#g').value});store.set('mw_t',token);S=await rpc('mw_state',{p_token:token});test('pre')}catch(x){b.disabled=false;fail(x)}};
 }
 function test(phase){leave();header();const a=Array(6).fill(-1);
- app.innerHTML=`<div class="glass"><h2>${phase==='pre'?'القياس القبلي':'القياس البعدي'}</h2><p>أجيبي بما تعرفين.</p>${TEST.map((q,i)=>`<h3 style="margin-top:14px">${i+1}. ${q[0]}</h3><div class="tiles">${q[1].map((o,j)=>`<button class="tile" data-q="${i}" data-a="${j}">${o}</button>`).join('')}</div>`).join('')}<div class="row"><button id="send" disabled>إرسال</button></div></div>`;
+ app.innerHTML=`<div class="glass"><h2>${phase==='pre'?'القياس القبلي':'القياس البعدي'}</h2>${phase==='pre'?'<p><b>ما هو الاختبار القبلي؟</b> أسئلة قصيرة نعرف بها ما تعرفينه الآن قبل أن تبدئي، ولا يُحاسَب عليها أحد. أجيبي بما تعرفين، وبعدها تنتقلين مباشرة إلى المحطات السبع، وهي <b>رحلة لم تنتهِ بعد</b>.</p>':'<p>أجيبي بما تعلمتِه في رحلتكِ.</p>'}${TEST.map((q,i)=>`<h3 style="margin-top:14px">${i+1}. ${q[0]}</h3><div class="tiles">${q[1].map((o,j)=>`<button class="tile" data-q="${i}" data-a="${j}">${o}</button>`).join('')}</div>`).join('')}<div class="row"><button id="send" disabled>إرسال</button></div></div>`;
  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{audio();a[b.dataset.q]=+b.dataset.a;app.querySelectorAll(`[data-q="${b.dataset.q}"]`).forEach(x=>x.classList.toggle('sel',x===b));$('#send').disabled=a.includes(-1)});
  $('#send').onclick=async()=>{try{S=await rpc('mw_test',{p_token:token,p_phase:phase,p_answers:a});score(phase)}catch(x){fail(x)}};
 }
 
-function score(phase){const v=phase==='pre'?S.pre:S.post,n=Math.round(v*6/100),m=document.createElement('div');m.className='modal';sfx.medal();party(40);
+function score(phase){if(phase==='pre')return station(SEQ[0]);const v=phase==='pre'?S.pre:S.post,n=Math.round(v*6/100),m=document.createElement('div');m.className='modal';sfx.medal();party(40);
  m.innerHTML=`<div><h2>${phase==='pre'?'درجتكِ في القياس القبلي':'درجتكِ في القياس البعدي'}</h2><p class="score">${n} من 6</p><p><b>${v}٪</b></p>${phase==='post'?`<p>القبلي: ${S.pre}٪ — البعدي: ${S.post}٪</p>`:''}<div class="row"><button>${phase==='pre'?'ابدئي الرحلة':'عرض شهادتي'}</button></div></div>`;
  document.body.append(m);m.querySelector('button').onclick=()=>{m.remove();phase==='pre'?city():certificate()}}
 
@@ -381,7 +381,7 @@ function coloring(){leave();header(7);scrollTo(0,0);let col=COLORS[0][1];const h
    else if(src[(py*W+px)*4]<140)return;
    hist.push(new Uint8ClampedArray(paint.data));if(hist.length>12)hist.shift();fill(px,py,c);sfx.ok();draw()};
   $('#fin').onclick=()=>{if(!paint.data.some(v=>v!==255)){$('#fb').textContent='لوّني لوحتكِ أولًا';return}
-   store.set('mw_art',token);sfx.medal();party(60);const m=document.createElement('div');m.className='modal';m.innerHTML=`<div><div class="medal">${ic('paint')}</div><h2>وسام المرسم الوطني</h2><p>لوحتكِ الوطنية رائعة!</p><div class="row"><button>العودة للرئيسية</button></div></div>`;document.body.append(m);m.querySelector('button').onclick=()=>{m.remove();city()}};
+   store.set('mw_art',token);return city();const m=document.createElement('div');m.className='modal';m.innerHTML=`<div><div class="medal">${ic('paint')}</div><h2>وسام المرسم الوطني</h2><p>لوحتكِ الوطنية رائعة!</p><div class="row"><button>العودة للرئيسية</button></div></div>`;document.body.append(m);m.querySelector('button').onclick=()=>{m.remove();city()}};
   $('#un').onclick=()=>{if(hist.length){paint.data.set(hist.pop());draw()}};
   $('#cl').onclick=()=>{hist.push(new Uint8ClampedArray(paint.data));paint.data.fill(255);draw()};
   $('#sv').onclick=()=>{const a=document.createElement('a');a.href=cv.toDataURL();a.download='رسمتي الوطنية.png';a.click()};
@@ -404,7 +404,7 @@ async function answer(item,val,el,hint,extra={}){
   return r.correct;
  }catch(x){fail(x)}
 }
-function medal(n){sfx.medal();party(60);const m=document.createElement('div');m.className='modal';
+function medal(n){const k=SEQ.indexOf(n),nx=SEQ[k+1];return nx===7?coloring():nx?station(nx):city();const m=document.createElement('div');m.className='modal';
  m.innerHTML=`<div><div class="medal">${ST[n].i}</div><h2>${ST[n].m}</h2><p>أنجزتِ: <b>${ST[n].t} – ${ST[n].s}</b></p><p>إنجاز النشاط: <b>١٠٠٪</b></p><p>الإنجاز الإجمالي: <b>${pct()}٪</b></p><button>العودة للرئيسية</button></div>`;
  document.body.append(m);m.querySelector('button').onclick=()=>{m.remove();city()};
 }
